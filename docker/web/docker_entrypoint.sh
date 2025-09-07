@@ -3,20 +3,18 @@ set -euo pipefail
 
 cd /app
 
-# If no app yet, drop into bash (do NOT auto-create)
-if [ ! -f "Gemfile" ]; then
-  echo "No Gemfile found. Starting bash. Create your Rails app manually (e.g.:"
-  echo "  rails new . --database=postgresql "
+# Check if the app is initialized (Rails app exists)
+if [ ! -f "config/application.rb" ]; then
+  echo "Rails app not found. Starting bash. Initialize your Rails app manually (e.g., rails new . --database=postgresql)."
+  exec bash
 fi
 
-# Existing app: install deps, prep DB, run CMD
-bundle install
 
 if [ -f "package.json" ]; then
   yarn install --frozen-lockfile || yarn install
 fi
 
-echo "Preparing database..."
-bundle exec rails db:prepare
+# Remove server.pid if it exists to prevent Rails server errors
+rm -f tmp/pids/server.pid
 
 exec "$@"

@@ -162,3 +162,21 @@ git config --global core.autocrlf input
 ---
 
 ## Troubleshooting
+
+---
+
+## Avoiding Errors During Docker Build
+
+If you are setting up the project for the first time and do not have a `Gemfile` or `Gemfile.lock`, you can create default versions to avoid errors during the Docker build process:
+
+1. Create a default `Gemfile`:
+   ```bash
+   echo "source 'https://rubygems.org'\ngem 'rails'" > Gemfile
+   ```
+
+2. Create an empty `Gemfile.lock`:
+   ```bash
+   touch Gemfile.lock
+   ```
+
+These files ensure that the `COPY Gemfile Gemfile.lock /app/` step in the `Dockerfile` does not fail. Once the Rails app is initialized, these files will be replaced with the actual versions.

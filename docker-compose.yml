@@ -2,9 +2,9 @@ services:
   db:
     image: postgres:17
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: app
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -12,7 +12,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
-    # NOTE: no ports -> not exposed to host
 
   web:
     build:
@@ -21,12 +20,12 @@ services:
     ports:
       - "3000:3000"
     environment:
-      RAILS_ENV: development
-      NODE_ENV: development
-      DB_HOST: db
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
-      DB_NAME: app
+      RAILS_ENV: ${RAILS_ENV}
+      NODE_ENV: ${NODE_ENV}
+      DB_HOST: ${DB_HOST}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
     depends_on:
       db:
         condition: service_healthy
@@ -41,8 +40,8 @@ services:
       db:
         condition: service_healthy
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com   # change me
-      PGADMIN_DEFAULT_PASSWORD: supersecret      # change me
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}  # change me
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}      # change me
       PGADMIN_CONFIG_SERVER_MODE: 'False'        # single-user mode (optional)
     ports:
       - "5050:80"        # access pgAdmin via http://localhost:5050
