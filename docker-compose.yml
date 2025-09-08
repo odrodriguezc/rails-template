@@ -22,6 +22,8 @@ services:
     environment:
       RAILS_ENV: ${RAILS_ENV}
       NODE_ENV: ${NODE_ENV}
+      # Ensure Rails logs to STDOUT so Docker captures them (Filebeat tails container logs)
+      RAILS_LOG_TO_STDOUT: "true"
       DB_HOST: ${DB_HOST}
       DB_USERNAME: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -31,6 +33,10 @@ services:
         condition: service_healthy
     volumes:
       - .:/app:cached
+    # Label used by Filebeat metadata. Filebeat config ships all containers by default,
+    # but this label is helpful for filtering or targeting in the future.
+    labels:
+      co.elastic.logs/enabled: "true"
     stdin_open: true
     tty: true
 
