@@ -31,6 +31,10 @@ gem "solid_cable"
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
+# Structured logging
+gem "lograge"
+gem "logstash-event"
+
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem "kamal", require: false
 
@@ -54,6 +58,8 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  # Load dot env to acces environment variables from `.env` file outside of Docker (useful for Ruby LSP)
+  gem "dotenv-rails", groups: [ :development, :test ]
 end
 
 group :test do

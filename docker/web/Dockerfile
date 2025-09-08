@@ -22,6 +22,9 @@ RUN bundle install
 COPY ./docker/web/docker_entrypoint.sh /usr/local/bin/docker_entrypoint
 RUN chmod +x /usr/local/bin/docker_entrypoint
 
+# Copy the rest of the application files
+COPY . /app
+
 # Expose port and set entrypoint
 EXPOSE 3000
 ENTRYPOINT ["docker_entrypoint"]
