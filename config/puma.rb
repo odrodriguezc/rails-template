@@ -30,11 +30,6 @@ threads threads_count, threads_count
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
 port ENV.fetch("PORT", 3000)
 
-# Ensure Puma binds to all interfaces in containerized/dev environments so the
-# app is reachable from the host when using Docker port mappings.
-bind_host = ENV.fetch("BIND_HOST", ENV.fetch("BIND", "0.0.0.0"))
-bind "tcp://#{bind_host}:#{ENV.fetch("PORT", 3000)}"
-
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart
 
