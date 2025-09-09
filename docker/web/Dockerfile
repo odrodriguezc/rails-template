@@ -28,4 +28,5 @@ COPY . /app
 # Expose port and set entrypoint
 EXPOSE 3000
 ENTRYPOINT ["docker_entrypoint"]
-CMD ["rails", "server", "-b", "0.0.0.0", "-p", "3000"]
+CMD ["bash","-c", "./bin/dev"]
+# CMD ["rails", "server", "-b", "0.0.0.0", "-p", "3000"]
