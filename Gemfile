@@ -60,6 +60,9 @@ group :development do
   gem "web-console"
   # Load dot env to acces environment variables from `.env` file outside of Docker (useful for Ruby LSP)
   gem "dotenv-rails", groups: [ :development, :test ]
+
+  # Rspect test framework [https://rspec.info/]
+  gem "rspec-rails", "~> 8.0.0"
 end
 
 group :test do

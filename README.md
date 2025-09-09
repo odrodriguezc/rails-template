@@ -93,7 +93,20 @@ visit http://localhost:5050/browser/ and set credentials
 
 
 ## How to run the test suite
-*(empty)*
+We use RSpec for testing. Specs live under `spec/` and are run with `rspec`.
+
+Run tests inside the web container:
+```bash
+docker compose run --rm web bundle exec rspec
+```
+
+Or open a shell, then run:
+```bash
+docker compose exec -it web bash
+bundle exec rspec
+# or
+bin/rspec
+```
 
 ---
 
