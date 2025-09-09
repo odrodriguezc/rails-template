@@ -35,6 +35,9 @@ gem "bootsnap", require: false
 gem "lograge"
 gem "logstash-event"
 
+# Tailwind CSS framework [https://tailwindcss.com/]
+gem "tailwindcss-rails"
+
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem "kamal", require: false
 
